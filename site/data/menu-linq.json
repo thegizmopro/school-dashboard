@@ -1,5 +1,5 @@
 {
- "fetched": "2026-11-30T00:03:33",
+ "fetched": "2026-12-01T00:03:39",
  "days": {
   "2026-11-30": {
    "lunch": [
@@ -18,6 +18,10 @@
     {
      "cat": "Vegetable",
      "item": "Salsa"
+    },
+    {
+     "cat": "Vegetable",
+     "item": "Salad Bar"
     },
     {
      "cat": "Fruit",
@@ -678,6 +682,35 @@
     {
      "cat": "Main Entree",
      "item": "Oatmeal with Butter and Maple Syrup"
+    },
+    {
+     "cat": "Main Entree",
+     "item": "Cinnamon Toast Crunch, reduced sugar"
+    },
+    {
+     "cat": "Main Entree",
+     "item": "Oatmeal bar and string cheese"
+    },
+    {
+     "cat": "Fruit",
+     "item": "Apple"
+    },
+    {
+     "cat": "Fruit",
+     "item": "Orange, sliced, 1/2 cup serving"
+    },
+    {
+     "cat": "Milk",
+     "item": "Milk, 1% HPT, Crystal"
+    }
+   ]
+  },
+  "2027-01-15": {
+   "lunch": null,
+   "breakfast": [
+    {
+     "cat": "Main Entree",
+     "item": "Whole wheat pancakes, housemade"
     },
     {
      "cat": "Main Entree",

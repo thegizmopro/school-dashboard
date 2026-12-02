@@ -202,7 +202,7 @@ def fetch_linq():
     today = datetime.date.today()
     def mdY(d):
         return f"{d.month}-{d.day}-{d.year}"
-    url = LINQ.format(start=mdY(today - datetime.timedelta(days=2)),
+    url = LINQ.format(start=mdY(today - datetime.timedelta(days=60)),  # 60d back = two full rotations of history
                       end=mdY(today + datetime.timedelta(days=45)))
     raw = json.loads(fetch(url).decode())
     out_days = {}
@@ -225,8 +225,11 @@ def fetch_linq():
                     entry["lunch"] = meals
                 elif session == "Breakfast" and meals:
                     entry["breakfast"] = meals
+    projected = project_lunch(out_days)
+    floor_iso = (today - datetime.timedelta(days=2)).isoformat()
+    out_days = {iso: e for iso, e in out_days.items() if iso >= floor_iso}
     write_json(DATA / "menu-linq.json", {"fetched": datetime.datetime.now().isoformat(timespec="seconds"), "days": out_days})
-    return f"linq: {len(out_days)} days"
+    return f"linq: {len(out_days)} days" + (f" ({projected} projected)" if projected else "")
 
 
 def lunch_missing_today():
@@ -234,9 +237,66 @@ def lunch_missing_today():
     as soon as the kitchen publishes it instead of waiting out the 20h staleness gate."""
     try:
         d = json.loads((DATA / "menu-linq.json").read_text(encoding="utf-8"))
-        return not (d.get("days", {}).get(datetime.date.today().isoformat(), {}) or {}).get("lunch")
+        day = d.get("days", {}).get(datetime.date.today().isoformat(), {}) or {}
+        return not day.get("lunch") or bool(day.get("lunch_projected"))
     except Exception:
         return True
+
+# ---- lunch rotation projection ----
+# The kitchen runs a 4-week calendar rotation (Friday is always pizza). When a school day's lunch
+# is not published yet, fill it from the most recent normal occurrence of the same cycle slot and
+# flag it lunch_projected so the UI labels it. Anchor = Monday of rotation week 0.
+LUNCH_CYCLE_WEEKS = 4
+LUNCH_CYCLE_ANCHOR = datetime.date(2026, 8, 17)
+
+def _lunch_slot(iso):
+    d = datetime.date.fromisoformat(iso)
+    monday = d - datetime.timedelta(days=d.weekday())
+    return (((monday - LUNCH_CYCLE_ANCHOR).days // 7) % LUNCH_CYCLE_WEEKS, d.weekday())
+
+def _hot_main(meals):
+    return tuple(i for c, i in ((m.get("cat"), m.get("item")) for m in meals)
+                 if c == "Main Entree" and "Yogurt and Seasonal" not in (i or "") and "SunButter" not in (i or ""))
+
+def project_lunch(days):
+    """Fill unpublished lunches (school days only) from the rotation; returns the number projected."""
+    published = sorted(iso for iso, e in days.items() if e.get("lunch"))
+    if len(published) < 20:
+        return 0  # not enough history to trust the pattern
+    by_slot = {}
+    for iso in published:
+        by_slot.setdefault(_lunch_slot(iso), []).append(iso)
+    # confidence gate: hot mains must agree within each slot (one-off swaps lose the vote)
+    agree = total = 0
+    source = {}
+    for slot, occ in by_slot.items():
+        sigs = {}
+        for iso in occ:
+            sigs.setdefault(_hot_main(days[iso]["lunch"]), []).append(iso)
+        best = max(sigs.values(), key=len)
+        source[slot] = max(best)  # most recent occurrence of the slot's normal menu
+        if len(occ) > 1:
+            total += 1
+            agree += len(best) / len(occ)
+    if total and agree / total < 0.75:
+        return 0  # rotation changed - do not guess
+    last_d = datetime.date.fromisoformat(published[-1])
+    horizon = last_d + datetime.timedelta(days=7 * LUNCH_CYCLE_WEEKS)
+    n = 0
+    for iso in sorted(days):
+        e = days[iso]
+        if e.get("lunch") or not e.get("breakfast"):
+            continue  # already published, or not a school day
+        d = datetime.date.fromisoformat(iso)
+        if not (last_d < d <= horizon):
+            continue  # one rotation ahead of the last published lunch
+        src = source.get(_lunch_slot(iso))
+        if not src:
+            continue
+        e["lunch"] = [dict(m) for m in days[src]["lunch"]]
+        e["lunch_projected"] = True
+        n += 1
+    return n
 
 # ---------------- shARK ----------------
 SHARK_URL = "https://www.harmonyark.org/"

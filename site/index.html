@@ -426,7 +426,7 @@ function linqMeal(day, dailyOptions){
   const hot = mains.filter(m => { const n = normFood(m); return !alts.some(a => n.includes(a) || a.includes(n)); });
   const main = (hot.length ? hot : mains)[0];
   const sides = lunch.filter(m => m.cat !== "Main Entree" && m.cat !== "Milk").map(m => cleanItem(m.item)).filter(Boolean);
-  return {main, sides};
+  return {main, sides, projected: !!(day && day.lunch_projected)};
 }
 
 // canonical event-family token: the same event arrives under different names
@@ -509,6 +509,7 @@ function renderLunch(menu, linqDays, noSchool){
 
   let html = `<div class="lunch-main"><div class="lunch-emoji">${EMOJI(main)}</div><div class="lunch-name">${esc(main)}</div></div>`;
   html += `<div class="lunch-sides">${(sides||[]).map(s=>`<span class="side-chip">${SIDE(s)} ${esc(s)}</span>`).join("")}</div>`;
+  if (lq && lq.projected) html += `<div class="empty-note" style="margin-top:6px">Projected from the 4-week rotation - the kitchen has not published this day yet</div>`;
   const bk = menu.menu && menu.menu.breakfast_weekly ? menu.menu.breakfast_weekly[["sunday","monday","tuesday","wednesday","thursday","friday","saturday"][dow]] : null;
   html += `<div class="lunch-alt">Always: ${esc(alts.join(" · "))}${bk?`<br>Breakfast: ${esc(bk)}`:""}</div>`;
   $("lunch-card").innerHTML = html;
@@ -760,7 +761,7 @@ function openWeek(){
     }
     const lunch = linqMeal(linq[iso], alts) || (menu.menu && menu.menu.lunch && menu.menu.lunch[iso] ? {main: menu.menu.lunch[iso].main} : null);
     const bk = breakfastFor(linq[iso], menu, d);
-    html += `<div class="wk-day"><div class="wk-date">${label}</div><div><div class="wk-meal">🍳 ${esc(bk || "not published")}</div><div class="wk-meal">🍽️ ${esc(lunch ? lunch.main : "not published")}</div></div></div>`;
+    html += `<div class="wk-day"><div class="wk-date">${label}</div><div><div class="wk-meal">🍳 ${esc(bk || "not published")}</div><div class="wk-meal">🍽️ ${esc(lunch ? lunch.main : "not published")}${lunch && lunch.projected ? ` <span style="opacity:.6;font-size:.85em">(projected)</span>` : ``}</div></div></div>`;
   }
   $("week-body").innerHTML = html;
   $("week-dialog").showModal();

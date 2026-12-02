@@ -228,6 +228,16 @@ def fetch_linq():
     write_json(DATA / "menu-linq.json", {"fetched": datetime.datetime.now().isoformat(timespec="seconds"), "days": out_days})
     return f"linq: {len(out_days)} days"
 
+
+def lunch_missing_today():
+    """True when today's lunch is absent from menu-linq.json, so the menu refetches
+    as soon as the kitchen publishes it instead of waiting out the 20h staleness gate."""
+    try:
+        d = json.loads((DATA / "menu-linq.json").read_text(encoding="utf-8"))
+        return not (d.get("days", {}).get(datetime.date.today().isoformat(), {}) or {}).get("lunch")
+    except Exception:
+        return True
+
 # ---------------- shARK ----------------
 SHARK_URL = "https://www.harmonyark.org/"
 
@@ -637,7 +647,7 @@ def fetch_absence():
 def main():
     steps = [scan_whatsapp, fetch_ical, fetch_district_cal, fetch_board,
              fetch_absence, write_calendar_ics, fetch_weather]
-    if stale("menu-linq.json", 20):
+    if stale("menu-linq.json", 20) or lunch_missing_today():
         steps.append(fetch_linq)
     if stale("shark.json", 24 * 6):
         steps.append(fetch_shark)

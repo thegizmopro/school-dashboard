@@ -16,6 +16,12 @@
    "name": "LandPaths",
    "image": "sponsors/land-paths.jpg",
    "link": "https://landpaths.org",
+   "active": false
+  },
+  {
+   "name": "The Daisy Bakery",
+   "image": "sponsors/the-daisy-bakery.webp",
+   "link": "https://daisybakehouse.com/",
    "active": true
   }
  ]

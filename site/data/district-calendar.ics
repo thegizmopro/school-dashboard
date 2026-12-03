@@ -22,14 +22,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:board-manual-20261202-am@harmony-today
-DTSTART;TZID=America/Los_Angeles:20261202T080000
-DTEND;TZID=America/Los_Angeles:20261202T163000
-SUMMARY:Giving Tree: wish lists due
-DESCRIPTION:Wish lists due for the Season of Giving. Requests stay anonymous and private; submit via the Season of Sharing form (link in the shARK newsletter or Mr. Morgan's 11/18 ParentSquare post).
-LOCATION:Season of Giving at HUSD
-END:VEVENT
-BEGIN:VEVENT
 UID:board-manual-20261206-am@harmony-today
 DTSTART;TZID=America/Los_Angeles:20261206T120000
 DTEND;TZID=America/Los_Angeles:20261206T133000

@@ -134,10 +134,12 @@ a.send{display:inline-block;background:var(--clay);color:#fff;font-weight:700;fo
 /* Footer zone */
 .footer-zone{background:var(--card-alt);border-radius:var(--r-card);padding:18px 20px;margin-top:16px}
 .footer-zone .kicker{margin-bottom:10px}
+.sponsor-msg{margin-top:12px;padding:10px 18px;border:1px solid var(--line);border-radius:var(--r-card);font-size:14px}
 .sponsor-slots{display:flex;gap:12px;flex-wrap:wrap}
 .sponsor-slot{flex:1;min-width:140px;aspect-ratio:3/1;border:2px dashed var(--line);border-radius:12px;display:flex;align-items:center;justify-content:center;color:var(--ink-ghost);font-size:13px}
 .sponsor-slot.filled{border-style:solid;border-color:var(--line);color:#3B2A1E;aspect-ratio:auto;height:120px;background:#FFF9F2;padding:8px}
 .sponsor-slot.filled img{max-height:100%;max-width:100%;object-fit:contain;display:block}
+.sponsor-slot.filled.dark{background:#3B2A1E}
 a.sponsor-slot.filled{text-decoration:none}
 .involved{display:flex;gap:12px;flex-wrap:wrap;margin-top:14px}
 .involved a,.involved button{display:inline-block;background:var(--garden);color:#fff;text-decoration:none;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;border:none;cursor:pointer;font-family:Karla}
@@ -205,6 +207,7 @@ dialog.submission::backdrop{background:rgba(34,48,31,.45)}
     <div class="section-title">🍽️ Today's Lunch <span class="prov" id="lunch-prov"></span> <span class="lnk" id="week-link" style="cursor:pointer;font-size:13px;font-weight:500">week's menus →</span></div>
     <div class="card" id="lunch-card">Loading…</div>
     <div id="theme-callout"></div>
+    <div id="sponsor-msg"></div>
   </div>
 
   <div class="section">
@@ -706,10 +709,13 @@ function renderShark(){
 function renderSponsors(){
   J("data/sponsors.json").then(s=>{
     const active = (s.sponsors||[]).filter(x=>x.active);
+    const promo = active.find(x=>x.message);   // one labeled line under lunch
+    $("sponsor-msg").innerHTML = promo ? `<div class="sponsor-msg"><div class="kicker">Local sponsor</div>${link(promo.message, promo.link)}</div>` : "";
     if (active.length) {
       $("sponsors").innerHTML = active.map(x=>{
         const inner = x.image ? `<img src="${esc(x.image)}" alt="${esc(x.name)}" loading="lazy">` : esc(x.name);
-        const open = safeUrl(x.link) ? `<a class="sponsor-slot filled" href="${esc(x.link)}" target="_blank" rel="noopener">` : `<div class="sponsor-slot filled">`;
+        const cls = `sponsor-slot filled${x.dark ? " dark" : ""}`;   // dark: logos drawn for dark backgrounds
+        const open = safeUrl(x.link) ? `<a class="${cls}" href="${esc(x.link)}" target="_blank" rel="noopener">` : `<div class="${cls}">`;
         const close = safeUrl(x.link) ? `</a>` : `</div>`;
         return open + inner + close;
       }).join("");

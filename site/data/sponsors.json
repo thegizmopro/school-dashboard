@@ -4,12 +4,14 @@
    "name": "Howard Station Cafe",
    "image": "sponsors/howard-station-cafe.jpg",
    "link": "https://howardstationcafe.com/",
+   "message": "☕ Stop on the way to school for fresh daily pastries at Howard's. Now open 7:30am.",
    "active": true
   },
   {
    "name": "Flow to Wellness",
    "image": "sponsors/ll.webp",
    "link": "https://flow2wellness.com/",
+   "dark": true,
    "active": true
   },
   {

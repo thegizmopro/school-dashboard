@@ -580,15 +580,16 @@ function renderEvents(){
       }
     }
 
-    items.sort((a,b)=>a.date-b.date);
     // dedupe: same date + CANONICAL title family = one row (cross-source twins
-    // under different names, ParentSquare "Copy of" duplicates)
+    // under different names, ParentSquare "Copy of" duplicates). Runs BEFORE the
+    // sort so source order decides ties (shARK > ParentSquare > district) — sorting
+    // first let an earlier clock time win, e.g. the district's 8am over the flyer's 9am
     const seen = new Set();
     const deduped = items.filter(i => {
       const key = i.date.toDateString() + "|" + canonTitle(i.title).replace(/[^a-z0-9]/g,"").slice(0,40);
       if (seen.has(key)) return false;
       seen.add(key); return true;
-    });
+    }).sort((a,b)=>a.date-b.date);
 
     const todayItems = deduped.filter(i=>i.date.toDateString()===new Date().toDateString());
     const futureAll = deduped.filter(i=>i.date>new Date());

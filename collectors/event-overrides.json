@@ -5,6 +5,11 @@
    "match": "move\\s*-?a\\s*-?thon",
    "until": "2026-12-01",
    "set": {"date": "2026-11-16", "time": "Rescheduled from Nov 13: 12:45-2:45pm"}
+  },
+  {
+   "match": "tamale making",
+   "until": "2026-12-07",
+   "set": {"title": "Tamale Making Party w Lucibel", "time": "8am-2pm", "location": "Harmony Salmon Creek School Kitchen"}
   }
  ],
  "drop": [
@@ -17,6 +22,11 @@
    "summary": "move.?a.?thon",
    "until": "2026-12-01",
    "_note": "source-feed filter (fetch_ical + fetch_district_cal): ParentSquare auto-created a day-of 'Volunteer Sign Ups' event and the district feed still carries the old Fri 11/13 event. The shARK entry (corrected to Mon 11/16) is the single calendar source until upstreams update."
+  },
+  {
+   "summary": "tamale making with lucibel",
+   "until": "2026-12-07",
+   "_note": "ParentSquare twin of the shARK Tamale Making Party (Dec 6, 8am-2pm); the shARK entry, renamed by the replace rule above, is the single calendar row"
   }
  ]
 }

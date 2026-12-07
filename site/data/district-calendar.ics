@@ -22,14 +22,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:board-manual-20261206-am@harmony-today
-DTSTART;TZID=America/Los_Angeles:20261206T120000
-DTEND;TZID=America/Los_Angeles:20261206T133000
-SUMMARY:Book Faire Setup
-DESCRIPTION:Set up the Scholastic Book Faire displays ahead of Reading Week.
-LOCATION:Falls Building
-END:VEVENT
-BEGIN:VEVENT
 UID:board-manual-20261207-am@harmony-today
 DTSTART;TZID=America/Los_Angeles:20261207T080000
 DTEND;TZID=America/Los_Angeles:20261207T153000

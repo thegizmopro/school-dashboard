@@ -22,14 +22,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:board-manual-20261207-am@harmony-today
-DTSTART;TZID=America/Los_Angeles:20261207T080000
-DTEND;TZID=America/Los_Angeles:20261207T153000
-SUMMARY:Book Faire & Reading Week (through Dec 10)
-DESCRIPTION:The annual Scholastic Book Faire is back: books at school all week, and every purchase benefits the school. Open late Dec 10 during the Winter Festival; breakdown Dec 11, 11am-1pm.
-LOCATION:Falls Building
-END:VEVENT
-BEGIN:VEVENT
 UID:board-manual-20261216-am@harmony-today
 DTSTART;TZID=America/Los_Angeles:20261216T080000
 DTEND;TZID=America/Los_Angeles:20261216T163000

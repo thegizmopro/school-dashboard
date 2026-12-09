@@ -594,6 +594,20 @@ function renderEvents(){
     const todayItems = deduped.filter(i=>i.date.toDateString()===new Date().toDateString());
     const futureAll = deduped.filter(i=>i.date>new Date());
     const week = futureAll.slice(0, EV_LIMIT);
+    // group same-date events that share a "prefix:" pattern (e.g. "Winter Festival: Tamale Dinner")
+    // into one parent row with indented sub-items
+    const grouped = [];
+    for (const i of week) {
+      const gp = (i.title.match(/^([^:]{3,40}):\s*(.+)/)||[]);
+      if (gp) {
+        const prev = grouped.length ? grouped[grouped.length-1] : null;
+        if (prev && prev.isGroup && prev.date.toDateString()===i.date.toDateString() && prev.group===gp[1]) {
+          prev.subs.push(gp[2]); continue;
+        }
+      }
+      grouped.push(i);
+      if (gp) { grouped[grouped.length-1] = {...i, isGroup:true, group:gp[1], title:gp[1], subs:[gp[2]]}; }
+    }
     const kindColor = {holiday:"var(--sun)",break:"var(--sky)",conference:"var(--iris)",event:"var(--garden)",no_school:"var(--clay)"};
     // timed events (constructed with hours) show a small time line; all-day ones (midnight) don't
     const timeOf = d => (d.getHours() || d.getMinutes()) ? d.toLocaleTimeString("en-US",{hour:"numeric",minute:"2-digit"}).toLowerCase() : null;
@@ -604,7 +618,7 @@ function renderEvents(){
     } else {
       html += `<div class="event-row"><span style="font-size:20px">🏫</span><div><div class="event-title">Regular school day</div><div class="event-detail">No special events today</div></div></div>`;
     }
-    for (const i of week) {
+    for (const i of grouped) {
       const dow2 = i.date.toLocaleDateString("en-US",{weekday:"short"});
       const day = i.date.getDate();
       const color = kindColor[i.kind] || "var(--garden)";
@@ -612,7 +626,8 @@ function renderEvents(){
         html += `<div class="no-school-row">🚫 ${i.date.toLocaleDateString("en-US",{weekday:"long",month:"short",day:"numeric"})} — ${esc(i.title.replace(/ — No School.*/,""))}</div>`;
       } else {
         const det = i.detail || timeOf(i.date);
-        html += `<div class="event-row"><div class="date-block"><div class="dow">${dow2}</div><div class="day">${day}</div></div><div class="accent" style="background:${color}"></div><div><div class="event-title">${link(i.title, i.url)}${flyerBtn(i)}${i.src==="shARK"?'<span class="shark-tag">shARK</span>':""}</div>${det?`<div class="event-detail">${esc(det)}</div>`:""}</div></div>`;
+        const subHtml = i.isGroup ? i.subs.map(s=>`<div class="event-detail" style="padding-left:14px;border-left:2px solid ${color}">dY" ${esc(s)}</div>`).join("") : "";
+        html += `<div class="event-row"><div class="date-block"><div class="dow">${dow2}</div><div class="day">${day}</div></div><div class="accent" style="background:${color}"></div><div><div class="event-title">${link(i.title, i.url)}${flyerBtn(i)}${i.src==="shARK"?'<span class="shark-tag">shARK</span>':""}</div>${det?`<div class="event-detail">${esc(det)}</div>`:""}${subHtml}</div></div>`;
       }
     }
     html += `<div class="sub-link"><a class="lnk" href="data/all-events.ics">📅 Subscribe — all these dates in your calendar app</a></div>`;

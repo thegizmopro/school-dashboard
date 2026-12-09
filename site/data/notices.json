@@ -1,97 +1,121 @@
 {
- "notices": [
-  {
-   "posted": "2026-11-09",
-   "until": "2026-11-16",
-   "source": "parentsquare",
-   "calendar": false,
-   "title": "Move-A-Thon moved to Mon Nov 16, 12:45pm to 2:45pm",
-   "text": "Rescheduled from Fri Nov 13 due to the incoming storm. Color run for all grades Monday afternoon; the littlest ones shift to the blacktop if the track is too wet. Visiting campus that day? Please use the garden parking area."
-  },
-  {
-   "posted": "2026-11-09",
-   "until": "2026-11-20",
-   "source": "parentsquare",
-   "calendar": false,
-   "title": "New breakfast times start Mon Nov 16",
-   "text": "Breakfast service now stops at 8:25am. Grab-and-go only from 8:25 to 8:30, meant to be saved for snack time. If your family is still eating past 8:30, pick up a breakfast pass from the office before the morning walk."
-  },
-  {
-   "posted": "2026-11-09",
-   "until": "2026-11-20",
-   "source": "parentsquare",
-   "url": "data/flyers/forest-improvement-psa-2026.pdf",
-   "title": "Forest Improvement Project: forest trail closed",
-   "text": "Crews begin forest fuel-thinning this week on the east side of campus above the old rail line. Expect chainsaws, with the loudest work scheduled for Veterans Day, Wed Nov 11. The forest trail is closed during the work; burn piles follow in spring."
-  },
-  {
-   "posted": "2026-10-13",
-   "until": "2026-10-26",
-   "source": "whatsapp",
-   "calendar": false,
-   "title": "School Board Coffee - Measure M & Candidates (Oct 16, 23, 26)",
-   "text": "Dear Parents & Community members: Join current School Board members to discuss Measure M, meet school board candidates, or talk about school board related matters. WHERE: picnic tables at the cafeteria. WHEN: October - Friday the 16th, Friday the 23rd, and Monday the 26th. TIME: after drop-off, 8:30-9:15am."
-  },
-  {
-   "posted": "2026-09-26",
-   "until": "2026-09-27",
-   "source": "community",
-   "title": "Pop-up Market at Santa Rosa Pumpkin Patch (Sat Sep 26, 10am–2pm)",
-   "text": "Local makers pop-up at the pumpkin patch."
-  },
-  {
-   "posted": "2026-09-25",
-   "until": "2026-10-14",
-   "source": "parentsquare",
-   "calendar": false,
-   "title": "Photo Day at Harmony Elementary - Oct 14",
-   "text": "Picture day is coming to Harmony Elementary School on Wednesday, October 14. (Make-up day Nov 19 - see calendar.) Order details to come from the school.",
-   "url": null
-  },
-  {
-   "posted": "2026-09-25",
-   "until": "2026-10-09",
-   "source": "parentsquare",
-   "title": "Conference Week Oct 5-9: early dismissal 1:15pm daily",
-   "text": "Parent-teacher conferences all week. School dismisses at 1:15 each day; aftercare starts earlier for regular attendees and ends at the usual 5:30pm (no expanded capacity). Free childcare during your conference slot in the library - drop off before, pick up after. Sign up: https://forms.gle/s2wGxaRafVLJbkAu5",
-   "url": "https://forms.gle/s2wGxaRafVLJbkAu5"
-  },
-  {
-   "posted": "2026-09-24",
-   "until": "2026-09-26",
-   "source": "parentsquare",
-   "title": "Board Meeting — Thu Sep 25, 8:45pm",
-   "text": "Harmony Union School District board meeting. Join: https://meet.google.com/pmu-btbj-iwc",
-   "url": "https://meet.google.com/pmu-btbj-iwc"
-  },
-  {
-   "posted": "2026-09-09",
-   "until": "2026-11-06",
-   "source": "parentsquare",
-   "title": "SCOE Virtual Mental Health Workshops for Families",
-   "text": "Free bilingual virtual workshops on select Thursdays 4–5pm. Next: Understanding and Supporting Youth with Anxiety and School Avoidance, Nov 5. Register via the SCOE link in the ParentSquare post or call 707-522-3241."
-  },
-  {
-   "posted": "2026-09-09",
-   "until": "2026-10-30",
-   "source": "parentsquare",
-   "title": "Harmony Writers' Workshop — after-school club",
-   "text": "Grades 3–8, Thursdays 1:20–2:20pm at Harmony Salmon Creek, through Oct 29. Free. Sign up at charlesspano@gmail.com."
-  },
-  {
-   "posted": "2026-09-03",
-   "until": "2026-11-12",
-   "source": "parentsquare",
-   "calendar": false,
-   "title": "Hand In Hand Parenting Workshops starting Oct 14",
-   "text": "Five-week parenting class for Salmon Creek parents, led by parent educator Kristan Childs."
-  },
-  {
-   "posted": "2026-09-02",
-   "until": "2026-09-11",
-   "source": "parentsquare",
-   "title": "Parenting Through Adversity workshop — Sep 11, 8:30am, library",
-   "text": "Turning challenges into resiliency. All parents welcome."
-  }
- ]
+  "notices": [
+    {
+      "posted": "2026-12-07",
+      "until": "2026-06-30",
+      "source": "parentsquare",
+      "calendar": false,
+      "title": "Sonoma County Regional Parks Vehicle Entry Program (VEP)",
+      "text": "Vehicle Entry Program information for 2026 attached (PDF). VEP helps Sonoma County residents access the outdoors with free park entry passes. (Lindsey Perez, Dec 7)"
+    },
+    {
+      "posted": "2026-12-08",
+      "until": "2026-12-22",
+      "source": "parentsquare",
+      "calendar": false,
+      "title": "HUSD policies and protocols re: ICE activity in Sonoma County",
+      "text": "The district posted its policies, protocols, and website resources regarding ICE activity in Sonoma County. See the district post for links. (Matthew Morgan, Dec 8)"
+    },
+    {
+      "posted": "2026-12-08",
+      "until": "2026-12-18",
+      "source": "parentsquare",
+      "calendar": true,
+      "title": "No Aftercare Thursday, December 17",
+      "text": "No Aftercare on campus Thursday, December 17th. Plan pickup at regular dismissal time. (Lindsey Perez, Dec 8)"
+    },
+    {
+      "posted": "2026-11-09",
+      "until": "2026-11-16",
+      "source": "parentsquare",
+      "calendar": false,
+      "title": "Move-A-Thon moved to Mon Nov 16, 12:45pm to 2:45pm",
+      "text": "Rescheduled from Fri Nov 13 due to the incoming storm. Color run for all grades Monday afternoon; the littlest ones shift to the blacktop if the track is too wet. Visiting campus that day? Please use the garden parking area."
+    },
+    {
+      "posted": "2026-11-09",
+      "until": "2026-11-20",
+      "source": "parentsquare",
+      "calendar": false,
+      "title": "New breakfast times start Mon Nov 16",
+      "text": "Breakfast service now stops at 8:25am. Grab-and-go only from 8:25 to 8:30, meant to be saved for snack time. If your family is still eating past 8:30, pick up a breakfast pass from the office before the morning walk."
+    },
+    {
+      "posted": "2026-11-09",
+      "until": "2026-11-20",
+      "source": "parentsquare",
+      "url": "data/flyers/forest-improvement-psa-2026.pdf",
+      "title": "Forest Improvement Project: forest trail closed",
+      "text": "Crews begin forest fuel-thinning this week on the east side of campus above the old rail line. Expect chainsaws, with the loudest work scheduled for Veterans Day, Wed Nov 11. The forest trail is closed during the work; burn piles follow in spring."
+    },
+    {
+      "posted": "2026-10-13",
+      "until": "2026-10-26",
+      "source": "whatsapp",
+      "calendar": false,
+      "title": "School Board Coffee - Measure M & Candidates (Oct 16, 23, 26)",
+      "text": "Dear Parents & Community members: Join current School Board members to discuss Measure M, meet school board candidates, or talk about school board related matters. WHERE: picnic tables at the cafeteria. WHEN: October - Friday the 16th, Friday the 23rd, and Monday the 26th. TIME: after drop-off, 8:30-9:15am."
+    },
+    {
+      "posted": "2026-09-26",
+      "until": "2026-09-27",
+      "source": "community",
+      "title": "Pop-up Market at Santa Rosa Pumpkin Patch (Sat Sep 26, 10am\u20132pm)",
+      "text": "Local makers pop-up at the pumpkin patch."
+    },
+    {
+      "posted": "2026-09-25",
+      "until": "2026-10-14",
+      "source": "parentsquare",
+      "calendar": false,
+      "title": "Photo Day at Harmony Elementary - Oct 14",
+      "text": "Picture day is coming to Harmony Elementary School on Wednesday, October 14. (Make-up day Nov 19 - see calendar.) Order details to come from the school.",
+      "url": null
+    },
+    {
+      "posted": "2026-09-25",
+      "until": "2026-10-09",
+      "source": "parentsquare",
+      "title": "Conference Week Oct 5-9: early dismissal 1:15pm daily",
+      "text": "Parent-teacher conferences all week. School dismisses at 1:15 each day; aftercare starts earlier for regular attendees and ends at the usual 5:30pm (no expanded capacity). Free childcare during your conference slot in the library - drop off before, pick up after. Sign up: https://forms.gle/s2wGxaRafVLJbkAu5",
+      "url": "https://forms.gle/s2wGxaRafVLJbkAu5"
+    },
+    {
+      "posted": "2026-09-24",
+      "until": "2026-09-26",
+      "source": "parentsquare",
+      "title": "Board Meeting \u2014 Thu Sep 25, 8:45pm",
+      "text": "Harmony Union School District board meeting. Join: https://meet.google.com/pmu-btbj-iwc",
+      "url": "https://meet.google.com/pmu-btbj-iwc"
+    },
+    {
+      "posted": "2026-09-09",
+      "until": "2026-11-06",
+      "source": "parentsquare",
+      "title": "SCOE Virtual Mental Health Workshops for Families",
+      "text": "Free bilingual virtual workshops on select Thursdays 4\u20135pm. Next: Understanding and Supporting Youth with Anxiety and School Avoidance, Nov 5. Register via the SCOE link in the ParentSquare post or call 707-522-3241."
+    },
+    {
+      "posted": "2026-09-09",
+      "until": "2026-10-30",
+      "source": "parentsquare",
+      "title": "Harmony Writers' Workshop \u2014 after-school club",
+      "text": "Grades 3\u20138, Thursdays 1:20\u20132:20pm at Harmony Salmon Creek, through Oct 29. Free. Sign up at charlesspano@gmail.com."
+    },
+    {
+      "posted": "2026-09-03",
+      "until": "2026-11-12",
+      "source": "parentsquare",
+      "calendar": false,
+      "title": "Hand In Hand Parenting Workshops starting Oct 14",
+      "text": "Five-week parenting class for Salmon Creek parents, led by parent educator Kristan Childs."
+    },
+    {
+      "posted": "2026-09-02",
+      "until": "2026-09-11",
+      "source": "parentsquare",
+      "title": "Parenting Through Adversity workshop \u2014 Sep 11, 8:30am, library",
+      "text": "Turning challenges into resiliency. All parents welcome."
+    }
+  ]
 }

@@ -4,12 +4,19 @@
   {
    "match": "move\\s*-?a\\s*-?thon",
    "until": "2026-12-01",
-   "set": {"date": "2026-11-16", "time": "Rescheduled from Nov 13: 12:45-2:45pm"}
+   "set": {
+    "date": "2026-11-16",
+    "time": "Rescheduled from Nov 13: 12:45-2:45pm"
+   }
   },
   {
    "match": "tamale making",
    "until": "2026-12-07",
-   "set": {"title": "Tamale Making Party w Lucibel", "time": "8am-2pm", "location": "Harmony Salmon Creek School Kitchen"}
+   "set": {
+    "title": "Tamale Making Party w Lucibel",
+    "time": "8am-2pm",
+    "location": "Harmony Salmon Creek School Kitchen"
+   }
   }
  ],
  "drop": [
@@ -27,6 +34,11 @@
    "summary": "tamale making with lucibel",
    "until": "2026-12-07",
    "_note": "ParentSquare twin of the shARK Tamale Making Party (Dec 6, 8am-2pm); the shARK entry, renamed by the replace rule above, is the single calendar row"
+  },
+  {
+   "summary": "Tamale Dinner Service at the Winter Festival",
+   "until": "2026-12-12",
+   "_note": "ParentSquare twin of our notice-derived calendar event; the notice (with the correct title) is the single calendar row"
   }
  ]
 }

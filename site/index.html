@@ -598,15 +598,16 @@ function renderEvents(){
     // into one parent row with indented sub-items
     const grouped = [];
     for (const i of week) {
-      const gp = (i.title.match(/^([^:]{3,40}):\s*(.+)/)||[]);
-      if (gp) {
+      const m = i.title.match(/^([^:]{3,40}):\s*(.+)/);
+      if (m && m[1] && m[2]) {
         const prev = grouped.length ? grouped[grouped.length-1] : null;
-        if (prev && prev.isGroup && prev.date.toDateString()===i.date.toDateString() && prev.group===gp[1]) {
-          prev.subs.push(gp[2]); continue;
+        if (prev && prev.isGroup && prev.date.toDateString()===i.date.toDateString() && prev.group===m[1]) {
+          prev.subs.push(m[2]); continue;
         }
+        grouped.push({...i, isGroup:true, group:m[1], title:m[1], subs:[m[2]]});
+      } else {
+        grouped.push(i);
       }
-      grouped.push(i);
-      if (gp) { grouped[grouped.length-1] = {...i, isGroup:true, group:gp[1], title:gp[1], subs:[gp[2]]}; }
     }
     const kindColor = {holiday:"var(--sun)",break:"var(--sky)",conference:"var(--iris)",event:"var(--garden)",no_school:"var(--clay)"};
     // timed events (constructed with hours) show a small time line; all-day ones (midnight) don't

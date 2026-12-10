@@ -1,42 +1,14 @@
 {
-  "fetched": "2026-12-03T21:21:51",
-  "url": "https://www.harmonyark.org/",
-  "campaign": "Parent-run since 1989, shARK's ~$75K a year all stays right here: $50K in school grants, the rest as classroom wishes, community events, and appreciation for our teachers. Thank you, shARK families! \ud83d\udc9a",
-  "events": [
-    {
-      "date": "2026-12-03",
-      "title": "Occidental Tree Lighting",
-      "time": "5-7",
-      "location": "Downtown Occidental",
-      "url": null
-    },
-    {
-      "date": "2026-12-05",
-      "title": "Pancake Breakfast + Giving Tree",
-      "time": "9am-11am",
-      "location": "Harmony Salmon Creek School",
-      "url": null
-    },
-    {
-      "date": "2026-12-06",
-      "title": "Tamale Making Party w Lucibel",
-      "time": "8am-2pm",
-      "location": "Harmony Salmon Creek School Kitchen",
-      "url": null
-    },
-    {
-      "date": "2026-12-06",
-      "title": "6th Grade Adopt-A-Garden Work Day",
-      "time": "11am-1pm",
-      "location": "Harmony Salmon Creek School Garden",
-      "url": null
-    },
-    {
-      "date": "2026-12-10",
-      "title": "Winter Festival: Tamale Dinner and Luminary Walk",
-      "time": "4:30-7:00",
-      "location": "Harmony Salmon Creek School",
-      "url": null
-    }
-  ]
+ "fetched": "2026-12-10T00:03:08",
+ "url": "https://www.harmonyark.org/",
+ "campaign": "Parent-run since 1989, shARK's ~$75K a year all stays right here: $50K in school grants, the rest as classroom wishes, community events, and appreciation for our teachers. Thank you, shARK families! 💚",
+ "events": [
+  {
+   "date": "2026-12-10",
+   "title": "Winter Festival",
+   "time": "4:30-7:00",
+   "location": "Harmony Salmon Creek School",
+   "url": null
+  }
+ ]
 }

@@ -83,5 +83,25 @@
   "description": "Gifts available for pickup by requesting families, December 17 and 18.",
   "added": "2026-11-20",
   "added_by": "arty"
+ },
+ {
+  "date": "2026-12-15",
+  "label": "HUSD Regular Board Meeting (Dec 15)",
+  "times": [
+   {
+    "start": "173000",
+    "end": "190000",
+    "session": "Closed"
+   },
+   {
+    "start": "190000",
+    "end": "213000",
+    "session": "Open"
+   }
+  ],
+  "location": "Assembly Room, 1935 Bohemian Highway, Occidental",
+  "description": "Annual organization meeting: trustee recognition (Laird, Koslen), new trustee oath (Monroe, Tokatlian, Wilson), election of 2027 board president + clerk, 2026-27 first interim budget, admin reconfiguration, immigration rights policies discussion. Telecast: https://meet.google.com/pmu-btbj-iwc",
+  "added": "2026-12-12",
+  "added_by": "kenzo"
  }
 ]

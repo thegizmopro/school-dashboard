@@ -38,6 +38,22 @@ DESCRIPTION:Gifts available for pickup by requesting families, December 17 and 1
 LOCATION:School office
 END:VEVENT
 BEGIN:VEVENT
+UID:board-manual-20261215-closed@harmony-today
+DTSTART;TZID=America/Los_Angeles:20261215T173000
+DTEND;TZID=America/Los_Angeles:20261215T190000
+SUMMARY:HUSD Regular Board Meeting (Dec 15)
+DESCRIPTION:Annual organization meeting: trustee recognition (Laird, Koslen), new trustee oath (Monroe, Tokatlian, Wilson), election of 2027 board president + clerk, 2026-27 first interim budget, admin reconfiguration, immigration rights policies discussion. Telecast: https://meet.google.com/pmu-btbj-iwc
+LOCATION:Assembly Room, 1935 Bohemian Highway, Occidental
+END:VEVENT
+BEGIN:VEVENT
+UID:board-manual-20261215-open@harmony-today
+DTSTART;TZID=America/Los_Angeles:20261215T190000
+DTEND;TZID=America/Los_Angeles:20261215T213000
+SUMMARY:HUSD Regular Board Meeting (Dec 15)
+DESCRIPTION:Annual organization meeting: trustee recognition (Laird, Koslen), new trustee oath (Monroe, Tokatlian, Wilson), election of 2027 board president + clerk, 2026-27 first interim budget, admin reconfiguration, immigration rights policies discussion. Telecast: https://meet.google.com/pmu-btbj-iwc
+LOCATION:Assembly Room, 1935 Bohemian Highway, Occidental
+END:VEVENT
+BEGIN:VEVENT
 UID:30946b1dbf0fb4004
 DTSTART;TZID=America/Los_Angeles:20261215T190000
 DTEND;TZID=America/Los_Angeles:20261215T210000

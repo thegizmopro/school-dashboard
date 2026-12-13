@@ -1,24 +1,54 @@
 {
  "_note": "Per-meeting file. The board page shows items ONLY when meeting equals the ISO date of the next real board meeting.",
- "meeting": "2026-11-16",
- "updated": "2026-11-14",
- "heading": "Nov 16 board meeting, in plain language",
- "time_note": "Closed session starts at 6:00 PM; the public open session starts at 7:00 PM. Both at the Assembly Hall, 1935 Bohemian Highway, Occidental.",
+ "meeting": "2026-12-15",
+ "updated": "2026-12-13",
+ "heading": "Dec 15 board meeting, in plain language",
+ "time_note": "The board convenes at 5:30 pm. One quirk: the posted header says closed session begins at 5:30 pm, but the agenda places closed session after the annual organization items, so it follows them. Public open session starts at 7:00 pm. Both at the Assembly Hall, 1935 Bohemian Highway, Occidental.",
  "items": [
   {
-   "what": "Closed session: labor negotiations, litigation update, superintendent review",
-   "why": "The board meets privately at 6:00 PM with labor negotiator Matthew Morgan on CSEA and HUTA contracts, hears an update on anticipated litigation, and does the superintendent's review. Closed sessions are permitted under the Brown Act.",
-   "do": "If you want to attend, the public open session starts at 7:00 PM. Any closed-session action gets reported out then."
+   "what": "Annual organization of the board: departing trustees honored, election certified, new trustees sworn in, 2027 officers elected",
+   "why": "The board recognizes trustees Charlie Laird and Yuri Koslen, who are leaving office, adopts a resolution certifying the November 3, 2026 general election results, and administers oaths of office to Tiffany Monroe, Jasmin Tokatlian, and Jacquelyn Wilson. It then elects the 2027 board president and board clerk and appoints the superintendent as board secretary.",
+   "do": "This is the once-a-year reorganization. It sets who holds office and who leads the board for 2027."
   },
   {
-   "what": "Consent agenda: vendor warrants, personnel report, surplus property, meeting minutes, field trips",
-   "why": "One bundled vote covers routine items: check payments, staffing changes, declaring property surplus, approval of past meeting minutes, and permission for overnight or water-related student field trips.",
-   "do": "Any single item can be pulled for separate discussion before the vote."
+   "what": "More organization actions: county reorganization committee seat, 2027 meeting calendar, board development",
+   "why": "Elects the district's 2027 representative to the Sonoma County Committee on School District Reorganization, adopts the meeting dates and times for 2027, and includes a board development discussion.",
+   "do": "The adopted calendar fixes when the board meets all next year. The agenda lists the next meeting as January 14, 2027."
+  },
+  {
+   "what": "Closed session: superintendent review, labor negotiations, litigation update",
+   "why": "The board meets privately with labor negotiator Matthew Morgan on the CSEA and HUTA contracts, reviews the superintendent, and hears an update on anticipated litigation. Closed sessions are permitted under the Brown Act.",
+   "do": "The public open session starts at 7:00 pm. Any closed-session action gets reported out then."
   },
   {
    "what": "Reports and updates (discussion)",
-   "why": "Includes the enrollment report, a discussion of the West County Consortium (shared programs with neighboring west county districts), HR announcements, business services updates, staff support, and administrative planning. The Bond Committee also gives an update, teeing up the bond decisions later in the meeting.",
+   "why": "Reports from the teachers union (HUTA), classified staff union (CSEA), the shARK Education Foundation, students, trustees, the superintendent, the Pathways director, business services, enrollment, and human resources. The Bond Committee also gives an update. Correspondence is received.",
    "do": "Worth listening if you track enrollment, staffing, or the bond."
+  },
+  {
+   "what": "Consent agenda: vendor warrants, personnel report, meeting minutes, field trips",
+   "why": "One bundled vote covers routine items: check payments, staffing changes, approval of past meeting minutes, and permission for overnight or water-related student field trips.",
+   "do": "Any single item can be pulled for separate discussion before the vote."
+  },
+  {
+   "what": "Action: Administrative reconfiguration for 2026-2027",
+   "why": "Restructures district administration: a fiscal support services MOU with the Sonoma County Office of Education, plus contract adjustments covering an assistant principal/HR stipend, a 1.0 FTE office manager, and a 1.0 FTE business assistant.",
+   "do": "Changes which administrative duties are handled in-house versus through the county office, and adjusts the related contract costs."
+  },
+  {
+   "what": "Action: 2026-27 First Interim Budget",
+   "why": "The required mid-year financial report. It projects revenue and spending through the end of 2026-27 and certifies the district's financial condition to the county.",
+   "do": "This is the district's financial health document of record for December."
+  },
+  {
+   "what": "Discussion: Immigration rights policies",
+   "why": "The board discusses district policies on immigration rights, covering how the district responds when immigration enforcement touches students or campus.",
+   "do": "Discussion only; no vote is listed for this meeting."
+  },
+  {
+   "what": "Discussion: West Sonoma County Consortium",
+   "why": "Ongoing discussion of the consortium that shares programs, including special education services, with neighboring west county districts.",
+   "do": "Relevant if you follow special education or shared services."
   },
   {
    "what": "Action: Sonoma County Triennial Plan for Providing Educational Services, mid-cycle amendment",
@@ -26,29 +56,14 @@
    "do": "Affects how special education services are coordinated countywide."
   },
   {
-   "what": "Action: Board Resolution 2026-27-5, updating the Conflict of Interest Code",
-   "why": "State-mandated housekeeping under the Political Reform Act: the code lists which district positions must file financial disclosure statements.",
-   "do": "Routine compliance item."
+   "what": "Discussion: First readings of CSBA policy updates (August 2026 and November 2026)",
+   "why": "Two first readings of recommended revisions to board policies and regulations from the California School Boards Association, covering the August 2026 and November 2026 update rounds. A first reading comes before any adoption vote.",
+   "do": "No adoption yet; the revisions return for a vote at a later meeting."
   },
   {
-   "what": "Action: Board Resolution 2026-27-6, increasing school facilities fees (developer fees)",
-   "why": "Raises the fees charged on new residential and commercial construction to the highest level state law currently allows (Government Code 65995). The district must pass a resolution to capture the increased amounts.",
-   "do": "If you build in the district, this changes what you pay. More developer fee revenue also supports the facilities program."
-  },
-  {
-   "what": "Action: 2025-26 Developer's Fee Annual Report",
-   "why": "The required yearly accounting of developer fee collections and expenditures.",
-   "do": "Shows how much construction-related revenue the district actually collected last year."
-  },
-  {
-   "what": "Action: Board Resolution 2026-27-7, committing funds in Fund 17",
-   "why": "Fund 17 is the district's special reserve for capital projects. The resolution formally commits that money to facilities use, another step in the bond pipeline.",
-   "do": "Moves reserved money closer to actual facilities spending."
-  },
-  {
-   "what": "Action: Bond Project List approval",
-   "why": "Formally adopts the list of projects bond money will fund. The Bond Committee update earlier in the meeting feeds directly into this decision; it sets what gets built or repaired and in what order.",
-   "do": "The biggest facilities decision on tonight's agenda."
+   "what": "Recognition: Chief Business Officer Stacy Kalember",
+   "why": "The board formally recognizes the district's chief business officer.",
+   "do": "Ceremonial item."
   }
  ]
 }

@@ -282,7 +282,7 @@ dialog.submission::backdrop{background:rgba(34,48,31,.45)}
   </div>
   <div class="involved">
     <button type="button" data-submit="student">✏️ Students: submit news</button>
-    <button type="button" class="alt" data-submit="event">🎪 Parents: suggest an event</button>
+    <button type="button" class="alt" data-submit="event">🎪 Parents: suggest an event or a correction</button>
     <a href="install.html" style="background:var(--garden-pale);color:var(--garden-deep)">📲 Install as an app</a>
   </div>
   <div class="footer-note">
@@ -882,8 +882,8 @@ function openAbsence(){
 const SUBMIT_COPY = {
   student: {title:"✏️ Submit news or an editorial", sub:"Student journalists: share a story, photo idea, or editorial.",
             head:"Headline", body:"Tell us more", crew:"student editors"},
-  event:   {title:"🎪 Suggest an event", sub:"Parents: ideas for the calendar — festivals, meetups, traditions.",
-            head:"What's the event?", body:"Details — when, where, who it's for", crew:"events crew"}
+  event:   {title:"🎪 Suggest an event or a correction", sub:"Parents: ideas for the calendar, or something we got wrong.",
+            head:"What's the event or correction?", body:"Details: when, where, who it's for, or what needs fixing", crew:"editors"}
 };
 function openSubmit(type){
   const c = SUBMIT_COPY[type] || SUBMIT_COPY.student;

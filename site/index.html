@@ -56,6 +56,11 @@ h1,h2,h3,.display{font-family:'Baloo 2',system-ui,sans-serif}
 .hb-tag{background:var(--garden);color:#fff;font-family:'IBM Plex Mono';font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 10px;flex:none}
 .hb-text{flex:1}
 .hb-more{font-weight:700;white-space:nowrap}
+@media(max-width:640px){
+  .health-banner{display:block;padding:12px 16px}
+  .hb-text{display:inline}
+  .hb-more{white-space:normal}
+}
 #health-dialog ul{margin:8px 0 0 18px;padding:0}
 #health-dialog li{margin:8px 0;font-size:14px;line-height:1.55;color:var(--ink-body)}
 #health-dialog li strong{color:var(--ink)}

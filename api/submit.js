@@ -29,9 +29,11 @@ export default async function handler(req, res) {
   }
   if (d.website) return res.json({ ok: true });   // honeypot: pretend success, deliver nothing
 
-  const type = ["event","measurem"].includes(d.type) ? d.type : "student";
+  const type = ["event","measurem","correction"].includes(d.type) ? d.type : "student";
   const clean = s => String(s ?? "").slice(0, 4000).trim();
   const name = clean(d.name).slice(0, 80);
+  const email = clean(d.email).slice(0, 120);
+  const replyTo = /^[^\s@<>]+@[^\s@<>]+\.[^\s@<>]+$/.test(email) ? email : "";   // optional; only a plausible address becomes Reply-To
   const title = clean(d.title).slice(0, 120);
   const body = clean(d.body);
   if (!title || !body) {
@@ -54,8 +56,9 @@ export default async function handler(req, res) {
       body: JSON.stringify({
         from,
         to: [to],
-        subject: (type === "student" ? "[student news] " : type === "measurem" ? "[measure M] " : "[event idea] ") + title,
-        text: `From: ${name || "anonymous"}\nType: ${type}\n\n${title}\n\n${body}\n`
+        ...(replyTo ? { reply_to: replyTo } : {}),
+        subject: (type === "student" ? "[student news] " : type === "measurem" ? "[measure M] " : type === "correction" ? "[correction] " : "[event idea] ") + title,
+        text: `From: ${name || "anonymous"}${email ? ` <${email}>` : ""}\nType: ${type}\n\n${title}\n\n${body}\n`
       })
     });
     if (!r.ok) {

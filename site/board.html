@@ -48,6 +48,22 @@ section li{margin-bottom:6px}
 .tag{font-family:system-ui,sans-serif;font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:.4px;background:var(--oat);color:var(--oat-ink);border-radius:999px;padding:2px 9px;vertical-align:2px;margin-left:6px}
 .placeholder{font-size:15px;color:var(--ink-soft);font-style:italic}
 footer{margin-top:20px;font-size:12.5px;color:var(--ink-muted);font-family:system-ui,sans-serif}
+.btn-fix{margin-top:4px;background:var(--clay-pale);color:var(--clay-ink);border:1px solid var(--clay-line)}
+dialog.submission{margin:auto;border:none;border-radius:var(--r-card);padding:0;max-width:520px;width:calc(100vw - 32px);background:var(--card);color:var(--ink);box-shadow:0 18px 50px rgba(0,0,0,.45);font-family:system-ui,sans-serif}
+dialog.submission::backdrop{background:rgba(0,0,0,.5)}
+.submission .body{padding:18px 20px 20px}
+.submission h3{font-size:20px;margin-bottom:4px}
+.submission .sub{font-size:13px;color:var(--ink-soft);margin-bottom:6px}
+.field{margin-top:10px}
+.field label{display:block;font-size:12px;font-weight:700;color:var(--ink-soft);margin-bottom:3px;letter-spacing:.02em}
+.field input,.field textarea{width:100%;font:15px system-ui,sans-serif;padding:8px 10px;border:1px solid var(--line);border-radius:10px;background:#FFF9F2;color:#3B2A1E}
+.field textarea{min-height:96px;resize:vertical}
+.hp{position:absolute;left:-5000px;opacity:0}
+.submission .actions{display:flex;gap:10px;margin-top:14px;align-items:center}
+.submission .send{background:var(--garden);color:#fff;border:none;font-weight:700;font-size:14px;padding:8px 18px;border-radius:999px;cursor:pointer}
+.submission .send:disabled{opacity:.6;cursor:default}
+.submission .cancel{background:none;border:none;color:var(--ink-muted);font-size:14px;cursor:pointer}
+.submission .status{font-size:13.5px;margin-top:10px;min-height:18px;color:var(--ink-soft)}
 </style>
 <script defer src="/_vercel/insights/script.js"></script>
 </head>
@@ -76,6 +92,7 @@ footer{margin-top:20px;font-size:12.5px;color:var(--ink-muted);font-family:syste
 <section>
 <h2>Past meetings — what the board actually did</h2>
 <p style="font-size:14px;color:var(--ink-muted)">Plain-language recaps from the district's official minutes and agendas, newest first. Recaps marked <i>agenda only</i> reflect the plan — no minutes were posted for that meeting.</p>
+<button class="btn btn-fix" type="button" id="fix-btn">📝 Community: suggest a correction</button>
 </section>
 <div id="history-body"><p class="placeholder">Loading…</p></div>
 
@@ -98,6 +115,25 @@ footer{margin-top:20px;font-size:12.5px;color:var(--ink-muted);font-family:syste
 
 <footer>Harmony Today is a parent-run family dashboard and is not an official district publication. Agenda summaries are plain-language guides — the official agenda and documents govern.</footer>
 </div>
+
+<dialog class="submission" id="fix-dialog">
+  <div class="body">
+    <h3>📝 Suggest a correction</h3>
+    <div class="sub">Community: spotted something wrong or missing in these notes? Let us know.</div>
+    <form id="fix-form" autocomplete="off" novalidate>
+      <div class="field"><label for="fx-name">Your name (optional)</label><input id="fx-name" maxlength="80"></div>
+      <div class="field"><label for="fx-email">Your email (optional, only if you'd like a reply)</label><input id="fx-email" type="email" maxlength="120"></div>
+      <div class="field"><label for="fx-head">What needs correcting?</label><input id="fx-head" maxlength="120" required></div>
+      <div class="field"><label for="fx-body">Details: which meeting, what it says now, what it should say, and how you know</label><textarea id="fx-body" maxlength="4000" required></textarea></div>
+      <div class="field hp"><label for="fx-hp">Company</label><input id="fx-hp" tabindex="-1" autocomplete="off"></div>
+      <div class="actions">
+        <button class="send" type="submit" id="fx-send">Send it</button>
+        <button class="cancel" type="button" id="fx-cancel">Never mind</button>
+      </div>
+      <div class="status" id="fx-status"></div>
+    </form>
+  </div>
+</dialog>
 
 <script>
 // Everything computable is computed: the next meeting comes from the district
@@ -222,6 +258,29 @@ $("ics-btn").addEventListener("click", () => {
   a.download = "husd-board-meeting.ics";
   a.click();
   URL.revokeObjectURL(a.href);
+});
+
+// "Suggest a correction" — same api/submit endpoint as the home page forms, type "correction"
+$("fix-btn").addEventListener("click", () => { $("fix-form").reset(); $("fx-status").textContent = ""; $("fix-dialog").showModal(); });
+$("fx-cancel").addEventListener("click", () => $("fix-dialog").close());
+$("fix-dialog").addEventListener("click", e => { if (e.target === $("fix-dialog")) $("fix-dialog").close(); });
+$("fix-form").addEventListener("submit", async e => {
+  e.preventDefault();
+  if ($("fx-hp").value) return;   // honeypot — quietly drop bots
+  if (!$("fx-head").value.trim() || !$("fx-body").value.trim()) { $("fx-status").textContent = "What needs correcting, and some details, please!"; return; }
+  const btn = $("fx-send");
+  btn.disabled = true;
+  $("fx-status").textContent = "Sending…";
+  try {
+    const r = await fetch("api/submit", {method:"POST", headers:{"Content-Type":"application/json"},
+      body: JSON.stringify({type:"correction", name:$("fx-name").value, email:$("fx-email").value, title:$("fx-head").value, body:$("fx-body").value, website:$("fx-hp").value})});
+    const data = await r.json().catch(()=>({}));
+    if (r.ok) { $("fx-status").textContent = "Thank you! It's on its way to the editors."; $("fix-form").reset(); }
+    else $("fx-status").textContent = data.error || "Submissions aren't wired up yet — check back soon!";
+  } catch {
+    $("fx-status").textContent = "Couldn't reach the server — check your connection and try again.";
+  }
+  btn.disabled = false;
 });
 
 init();

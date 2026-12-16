@@ -49,26 +49,6 @@ h1,h2,h3,.display{font-family:'Baloo 2',system-ui,sans-serif}
 .board-banner:hover{filter:brightness(1.06)}
 .bb-tag{background:#fff;color:#5D4E6B;font-size:11px;font-weight:800;letter-spacing:.6px;border-radius:999px;padding:2px 8px;margin-right:8px}
 
-/* Health advisory banner (norovirus, Dec 2026; auto-expires 2026-12-19) */
-.health-banner{display:flex;align-items:center;gap:12px;width:100%;text-align:left;background:var(--sun);color:var(--sun-ink);border:none;border-radius:var(--r-card);padding:12px 18px;margin-top:14px;font-family:Karla,system-ui,sans-serif;font-size:15px;font-weight:500;cursor:pointer;box-shadow:0 2px 8px rgba(122,46,18,.2)}
-.health-banner[hidden]{display:none}
-.health-banner:hover{filter:brightness(1.05)}
-.hb-tag{background:var(--garden);color:#fff;font-family:'IBM Plex Mono';font-size:10px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;border-radius:999px;padding:3px 10px;flex:none}
-.hb-text{flex:1}
-.hb-more{font-weight:700;white-space:nowrap}
-@media(max-width:640px){
-  .health-banner{display:block;padding:12px 16px}
-  .hb-text{display:inline}
-  .hb-more{white-space:normal}
-}
-#health-dialog ul{margin:8px 0 0 18px;padding:0}
-#health-dialog li{margin:8px 0;font-size:14px;line-height:1.55;color:var(--ink-body)}
-#health-dialog li strong{color:var(--ink)}
-#health-dialog p{font-size:14px;line-height:1.55;color:var(--ink-body)}
-#health-dialog .body{max-height:calc(100vh - 80px);overflow:auto}
-.health-src{margin-top:12px;padding-top:10px;border-top:1px solid var(--line-soft);font-size:12.5px;color:var(--ink-muted)}
-.health-src a{color:var(--garden-deep);font-weight:700}
-
 /* Hero */
 .hero{background:var(--grad-hero);color:#fff;border-radius:var(--r-hero);padding:24px 28px;display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
 .hero .kicker{color:#CFE3C8;font-size:10px}
@@ -220,11 +200,6 @@ dialog.submission::backdrop{background:rgba(34,48,31,.45)}
     </div>
   </div>
 </header>
-<button type="button" class="health-banner" id="health-banner" hidden>
-  <span class="hb-tag">Health</span>
-  <span class="hb-text">Norovirus is going around: wash hands with soap and water, and stay home until 48 hours after symptoms stop.</span>
-  <span class="hb-more">Learn more →</span>
-</button>
 <div class="chip-row"><span class="chip" id="countdown">⏳ …</span> <span class="chip" id="summer-chip" style="background:var(--garden-pale);color:var(--garden-deep)">☀️ …</span> <button type="button" class="chip" id="absence-btn" style="background:var(--clay-pale);color:var(--clay-ink)">📝 Report absence</button> <a class="chip" href="board.html" style="background:var(--sky-pale);color:var(--sky-ink);text-decoration:none">🏛️ School Board recaps &amp; agendas</a></div>
 
 <div class="grid">
@@ -325,24 +300,6 @@ dialog.submission::backdrop{background:rgba(34,48,31,.45)}
     <div class="sub">Breakfast &amp; lunch for every school day</div>
     <div id="week-body"></div>
     <div class="actions"><button class="cancel" type="button" id="week-close">Close</button></div>
-  </div>
-</dialog>
-
-<dialog class="submission" id="health-dialog">
-  <div class="body">
-    <h3>🤒 Norovirus is going around</h3>
-    <div class="sub">Guidance from CDC and the California Department of Public Health</div>
-    <p>Norovirus (a stomach bug) is moving through many of our classrooms. It spreads very easily, but a few habits stop it.</p>
-    <ul>
-      <li><strong>What it looks like:</strong> vomiting, diarrhea, nausea, stomach cramps, sometimes low fever. Symptoms usually last 1 to 3 days.</li>
-      <li><strong>Stay home.</strong> Sick students and staff should stay home until 48 hours (two full days) after vomiting and diarrhea have completely stopped. People are still contagious during those 2 days, and can spread it for up to 2 weeks after feeling better, so keep washing hands after returning.</li>
-      <li><strong>Wash hands with soap and water.</strong> At least 20 seconds, especially after the bathroom and before eating. Hand sanitizer alone does not kill norovirus; use it in addition to, not instead of, washing.</li>
-      <li><strong>Clean with bleach.</strong> Wearing gloves, wipe up vomit or diarrhea with paper towels, throw them away, then disinfect with a bleach solution (5 to 25 tablespoons of household bleach per gallon of water, or a disinfectant labeled as killing norovirus). Leave it wet at least 5 minutes, then clean the area again with soap and water.</li>
-      <li><strong>Soiled laundry:</strong> wash in the hottest water with detergent, dry on the highest heat.</li>
-      <li><strong>Watch for dehydration:</strong> peeing less, dark urine, dry mouth, dizziness. Call your doctor if concerned.</li>
-    </ul>
-    <p class="health-src">Sources: <a href="https://www.cdc.gov/norovirus/prevention/index.html" target="_blank" rel="noopener">CDC: preventing norovirus</a> · <a href="https://www.cdph.ca.gov/Programs/CID/DCDC/Pages/Norovirus.aspx" target="_blank" rel="noopener">CDPH norovirus guidance</a></p>
-    <div class="actions"><button class="cancel" type="button" id="health-close">Close</button></div>
   </div>
 </dialog>
 
@@ -905,16 +862,6 @@ $("week-dialog").addEventListener("click", e => { if (e.target === $("week-dialo
 $("absence-btn").addEventListener("click", openAbsence);
 $("ab-cancel").addEventListener("click", () => $("absence-dialog").close());
 $("absence-dialog").addEventListener("click", e => { if (e.target === $("absence-dialog")) $("absence-dialog").close(); });
-
-// ---------------- Health advisory (norovirus, Dec 2026) ----------------
-// Hidden until JS reveals it, and only before the expiry; fail-safe if scripts break.
-const HEALTH_ADVISORY_EXPIRES = new Date("2026-12-19T00:00:00");   // last school day before winter break: Fri Dec 18
-if (new Date() < HEALTH_ADVISORY_EXPIRES) {
-  $("health-banner").hidden = false;
-  $("health-banner").addEventListener("click", () => $("health-dialog").showModal());
-  $("health-close").addEventListener("click", () => $("health-dialog").close());
-  $("health-dialog").addEventListener("click", e => { if (e.target === $("health-dialog")) $("health-dialog").close(); });
-}
 $("flyer-close").addEventListener("click", () => $("flyer-dialog").close());
 $("flyer-dialog").addEventListener("click", e => { if (e.target === $("flyer-dialog")) $("flyer-dialog").close(); });
 $("events-card").addEventListener("click", e => {

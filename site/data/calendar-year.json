@@ -67,6 +67,16 @@
    "kind": "holiday"
   },
   {
+   "date": "2026-12-31",
+   "label": "🎉 🥂 🍾 🎊 🕛 ✨ 🎆 New Year's Eve",
+   "kind": "holiday"
+  },
+  {
+   "date": "2027-01-01",
+   "label": "🎆 🎇 🥳 🎊 🎉 🗓️ 🌅 New Year's Day",
+   "kind": "holiday"
+  },
+  {
    "date": "2027-01-04",
    "label": "Teacher In-Service — No School",
    "kind": "no_school"

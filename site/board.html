@@ -67,11 +67,17 @@ footer{margin-top:20px;font-size:12.5px;color:var(--ink-muted);font-family:syste
 
 <div class="flag" id="time-note" hidden></div>
 
-<section class="when">
+<section class="when" id="agenda-sec">
 <h2 id="agenda-heading">The agenda — in plain language</h2>
 <p style="font-size:14px;color:var(--ink-muted)">Official agenda: available in ParentSquare and on the district's <a id="simbli-link" href="https://simbli.eboardsolutions.com/SB_Meetings/SB_MeetingListing.aspx?S=36030644" target="_blank" rel="noopener">Simbli meeting page</a>. Documents are open for public review at the district office at least 72 hours before the meeting.</p>
 <div id="agenda-body"><p class="placeholder">Loading…</p></div>
 </section>
+
+<section>
+<h2>Past meetings — what the board actually did</h2>
+<p style="font-size:14px;color:var(--ink-muted)">Plain-language recaps from the district's official minutes and agendas, newest first. Recaps marked <i>agenda only</i> reflect the plan — no minutes were posted for that meeting.</p>
+</section>
+<div id="history-body"><p class="placeholder">Loading…</p></div>
 
 <section>
 <h2>Joining the meeting — set up before, not at start-minus-one-minute</h2>
@@ -89,12 +95,6 @@ footer{margin-top:20px;font-size:12.5px;color:var(--ink-muted);font-family:syste
 <h2>Getting an item on a future agenda</h2>
 <p>Agenda requests go to the superintendent's office by <strong>3:00&nbsp;PM on the Thursday of the week before</strong> each meeting. For smaller questions, public comment (above) needs no advance sign-up.</p>
 </section>
-
-<section>
-<h2>Past meetings — what the board actually did</h2>
-<p style="font-size:14px;color:var(--ink-muted)">Plain-language recaps from the district's official minutes and agendas, newest first. Recaps marked <i>agenda only</i> reflect the plan — no minutes were posted for that meeting.</p>
-</section>
-<div id="history-body"><p class="placeholder">Loading…</p></div>
 
 <footer>Harmony Today is a parent-run family dashboard and is not an official district publication. Agenda summaries are plain-language guides — the official agenda and documents govern.</footer>
 </div>
@@ -114,6 +114,7 @@ const safeHTML = s => esc(s)
   .replace(/&lt;\/(b|strong|i|em)&gt;/gi, "</$1>");
 
 let NEXT = null;   // Date of the next board meeting
+const RECAPPED = new Set();   // dates that already have a recap in board-history.json
 
 async function init(){
   // board.json: live meeting link + Simbli listing
@@ -149,11 +150,32 @@ async function init(){
     tick();   // paint the countdown as soon as NEXT is known, don't wait for the 30s interval
   } catch (e) {}
 
+  // past meetings — plain-language recaps from data/board-history.json (static, no guard needed)
+  try {
+    const h = await (await fetch("data/board-history.json?t=" + Date.now())).json();
+    (h.meetings || []).forEach(m => RECAPPED.add(m.date));
+    const fmt = iso => new Date(iso + "T12:00").toLocaleDateString("en-US", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
+    $("history-body").innerHTML = (h.meetings || []).map((m, mi) =>
+      `<section class="hist-meeting">` +
+      `<h2>${esc(fmt(m.date))}${m.type ? " · " + esc(m.type) : ""}${m.record === "agenda" ? ` <span class="tag">agenda only</span>` : ""}</h2>` +
+      (m.headline ? `<p class="hist-headline">${esc(m.headline)}</p>` : "") +
+      (m.lead ? `<p class="hist-lead">${esc(m.lead)}</p>` : "") +
+      (m.record_note ? `<div class="hist-note-box"><strong>⚠️ About these notes:</strong> ${esc(m.record_note)}</div>` : "") +
+      (m.items || []).map(i =>
+        `<div class="agenda-item"><h3>${esc(i.title)}${i.tag ? ` <span class="tag">${esc(i.tag)}</span>` : ""}</h3>` +
+        (i.why ? `<div class="why">${safeHTML(i.why)}</div>` : "") + `</div>`).join("") +
+      `</section>`).join("");
+  } catch (e) {
+    $("history-body").innerHTML = '<p class="placeholder">Meeting recaps unavailable right now.</p>';
+  }
+
   // curated plain-language agenda — shown (incl. its time_note) only if it matches the next meeting
   try {
     const a = await (await fetch("data/board-agenda.json?t=" + Date.now())).json();
     const iso = NEXT ? `${NEXT.getFullYear()}-${String(NEXT.getMonth()+1).padStart(2,"0")}-${String(NEXT.getDate()).padStart(2,"0")}` : null;
-    if (iso && a.meeting === iso) {
+    if (iso && RECAPPED.has(iso)) {
+      $("agenda-sec").hidden = true;   // the recap below is the record now; don't show the same meeting twice
+    } else if (iso && a.meeting === iso) {
       if (a.time_note) {
         $("time-note").hidden = false;
         $("time-note").innerHTML = "<strong>Time note:</strong> " + safeHTML(a.time_note);
@@ -173,23 +195,6 @@ async function init(){
     $("agenda-body").innerHTML = '<p class="placeholder">Agenda summary unavailable right now — see the Simbli page linked above.</p>';
   }
 
-  // past meetings — plain-language recaps from data/board-history.json (static, no guard needed)
-  try {
-    const h = await (await fetch("data/board-history.json?t=" + Date.now())).json();
-    const fmt = iso => new Date(iso + "T12:00").toLocaleDateString("en-US", {weekday:"long", year:"numeric", month:"long", day:"numeric"});
-    $("history-body").innerHTML = (h.meetings || []).map((m, mi) =>
-      `<section class="hist-meeting">` +
-      `<h2>${esc(fmt(m.date))}${m.type ? " · " + esc(m.type) : ""}${m.record === "agenda" ? ` <span class="tag">agenda only</span>` : ""}</h2>` +
-      (m.headline ? `<p class="hist-headline">${esc(m.headline)}</p>` : "") +
-      (m.lead ? `<p class="hist-lead">${esc(m.lead)}</p>` : "") +
-      (m.record_note ? `<div class="hist-note-box"><strong>⚠️ About these notes:</strong> ${esc(m.record_note)}</div>` : "") +
-      (m.items || []).map(i =>
-        `<div class="agenda-item"><h3>${esc(i.title)}${i.tag ? ` <span class="tag">${esc(i.tag)}</span>` : ""}</h3>` +
-        (i.why ? `<div class="why">${safeHTML(i.why)}</div>` : "") + `</div>`).join("") +
-      `</section>`).join("");
-  } catch (e) {
-    $("history-body").innerHTML = '<p class="placeholder">Meeting recaps unavailable right now.</p>';
-  }
 }
 
 // countdown toward NEXT (recomputed each tick; runs even before data lands)

@@ -41,6 +41,7 @@ section li{margin-bottom:6px}
 .agenda-item .do{font-size:14px;color:var(--garden-deep)}
 .hist-meeting{margin-bottom:0}
 .hist-headline{font-size:15.5px;color:var(--ink);font-style:italic;margin:-2px 0 6px}
+.hist-lead{font-size:14.5px;color:var(--ink-body);font-style:italic;margin:0 0 8px;line-height:1.6}
 .hist-note{font-size:13.5px;color:var(--ink-muted);font-style:italic;margin-bottom:4px}
 .hist-note-box{background:var(--clay-pale);border:1px solid var(--clay-line);border-radius:12px;padding:10px 14px;font-size:13.5px;color:var(--ink-soft);margin:8px 0 6px;line-height:1.55}
 .hist-note-box strong{color:var(--clay-ink)}
@@ -180,6 +181,7 @@ async function init(){
       `<section class="hist-meeting">` +
       `<h2>${esc(fmt(m.date))}${m.type ? " · " + esc(m.type) : ""}${m.record === "agenda" ? ` <span class="tag">agenda only</span>` : ""}</h2>` +
       (m.headline ? `<p class="hist-headline">${esc(m.headline)}</p>` : "") +
+      (m.lead ? `<p class="hist-lead">${esc(m.lead)}</p>` : "") +
       (m.record_note ? `<div class="hist-note-box"><strong>⚠️ About these notes:</strong> ${esc(m.record_note)}</div>` : "") +
       (m.items || []).map(i =>
         `<div class="agenda-item"><h3>${esc(i.title)}${i.tag ? ` <span class="tag">${esc(i.tag)}</span>` : ""}</h3>` +

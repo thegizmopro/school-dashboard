@@ -22,14 +22,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:board-manual-20261216-am@harmony-today
-DTSTART;TZID=America/Los_Angeles:20261216T080000
-DTEND;TZID=America/Los_Angeles:20261216T163000
-SUMMARY:Giving Tree: drop off unwrapped gifts
-DESCRIPTION:Drop off unwrapped Giving Tree items at the office.
-LOCATION:School office
-END:VEVENT
-BEGIN:VEVENT
 UID:board-manual-20261217-am@harmony-today
 DTSTART;TZID=America/Los_Angeles:20261217T080000
 DTEND;TZID=America/Los_Angeles:20261217T163000

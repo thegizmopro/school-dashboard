@@ -109,5 +109,23 @@ const yc = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data',
   t('blank reason omitted', !m(entry, 'X', '2026-09-25', '  ').includes('Reason'));
 }
 
+// ---------- countdown: break counts from the weekend before it ----------
+{
+  const cal = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'site', 'data', 'calendar-year.json'), 'utf8'));
+  const cd = asOf => {
+    const sb = makeSandbox(asOf);
+    vm.createContext(sb);
+    vm.runInContext(script, sb);
+    sb.CAL = cal;
+    vm.runInContext('countdown(CAL)', sb);
+    return els.countdown.textContent;
+  };
+  t('thu before winter break -> 2 days', cd('2026-12-17T08:00:00').endsWith(': 2 days'));
+  t('fri before winter break -> 1 day', cd('2026-12-18T08:00:00').endsWith(': 1 day'));
+  t('sat before winter break -> today', cd('2026-12-19T08:00:00').endsWith('today!'));
+  t('sunday before break never negative', cd('2026-12-20T08:00:00').endsWith('today!'));
+  t('wed before MLK monday -> 3 days (to sat)', cd('2027-01-13T08:00:00').endsWith(': 3 days'));
+}
+
 console.log(`\n${pass} passed, ${fail} failed`);
 process.exit(fail ? 1 : 0);

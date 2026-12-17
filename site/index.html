@@ -372,7 +372,15 @@ function countdown(yearCal){
   const lastDay = (yearCal.keyDates||[]).find(d => (d.label||"").startsWith("Last Day"));
   const target = best || lastDay;
   if (target) {
-    const days = Math.round((fmt(target.date) - noon) / 86400000);
+    // families feel a break start at the last bell: count to the first day off,
+    // walking back over any weekend / no-school days right before it
+    const ns = noSchoolMap(yearCal), start = fmt(target.date);
+    for (;;) {
+      const prev = new Date(start); prev.setDate(prev.getDate()-1);
+      if (prev.getDay() % 6 && !ns.has(isoOf(prev))) break;
+      start.setDate(start.getDate()-1);
+    }
+    const days = Math.max(0, Math.round((start - noon) / 86400000));
     const icon = target.kind === "break" ? "🌴" : target.kind === "holiday" ? "🎉" : "📚";
     const label = target.label.replace(/ — No School.*/,"");
     $("countdown").textContent = days === 0 ? `${icon} ${label} — today!` : `${icon} ${label}: ${days} day${days===1?"":"s"}`;

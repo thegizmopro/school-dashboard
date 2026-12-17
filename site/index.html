@@ -909,7 +909,26 @@ $("submit-form").addEventListener("submit", async e => {
 // full re-render: wall tablets stay open for days — everything (date, lunch, countdown) must roll over
 function renderAll(){
   hero();
-  renderWeather();
+  // ---------------- Hero background scene rotation (Grok art) ----------------
+const HERO_SCENES = [
+  {v:"assets/hero-bg.mp4",      p:"assets/hero-bg.jpg"},
+  {v:"assets/hero-aerial.mp4",  p:"assets/hero-aerial.jpg"},
+  {v:"assets/hero-maypole.mp4", p:"assets/hero-maypole.jpg"}
+];
+(function(){
+  const s = HERO_SCENES[Math.floor(Math.random() * HERO_SCENES.length)];
+  const hb = document.querySelector(".hero-bg");
+  const hero = document.getElementById("hero");
+  if (!hb || !hero) return;
+  hb.poster = s.p;
+  hb.querySelector("source").src = s.v;
+  hero.style.backgroundImage = "url(" + s.p + ")";  // also the reduced-motion static scene
+  hb.load();
+  hb.play().catch(() => {});
+  hb.addEventListener("loadedmetadata", () => { hb.playbackRate = 0.5; });  // slow loop: ~12s instead of 6
+})();
+
+renderWeather();
   renderLunchCard();
   renderEvents();
   renderCommunity();

@@ -40,6 +40,10 @@ h1,h2,h3,.display{font-family:'Baloo 2',system-ui,sans-serif}
 @media(min-width:1100px){body{padding:24px}}
 
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r-card);padding:18px 20px;overflow:hidden;word-wrap:break-word;overflow-wrap:break-word}
+.card.has-bg{position:relative}
+.card.has-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(44,27,21,.76),rgba(51,32,26,.84));z-index:1}
+.card.has-bg>.card-body{position:relative;z-index:2}
+video.card-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0;object-position:center 30%}
 .card h3{font-size:19px;font-weight:700;margin-bottom:8px}
 .card *{max-width:100%}
 .ev-more{display:block;width:100%;margin-top:8px;padding:9px;border:none;border-radius:12px;background:var(--paper,#F6F1E4);color:var(--ink,#262626);font-size:14px;font-weight:600;cursor:pointer}
@@ -57,6 +61,8 @@ h1,h2,h3,.display{font-family:'Baloo 2',system-ui,sans-serif}
 @media (prefers-reduced-motion: reduce){
   .hero video.hero-bg{display:none}
   .hero{background-image:url(assets/hero-bg.jpg);background-size:cover;background-position:center 40%}
+  video.card-bg{display:none}
+  .card.has-bg::after{display:none}
 }
 .hero .kicker{color:#CFE3C8;font-size:10px}
 .hero-date{font-family:'Baloo 2';font-size:clamp(34px, 9vw, 58px);font-weight:800;line-height:.95;letter-spacing:-.02em;overflow-wrap:break-word}
@@ -220,7 +226,7 @@ dialog.submission::backdrop{background:rgba(34,48,31,.45)}
 
   <div class="section">
     <div class="section-title">📅 Today & Coming Up</div>
-    <div class="card" id="events-card">Loading…</div>
+    <div class="card" id="events-card"><div class="card-body" id="events-body">Loading…</div></div>
   </div>
 
   <div class="section">
@@ -544,7 +550,7 @@ function renderEvents(){
     J("data/board.json").catch(()=>null),
     T("data/district-calendar.ics").catch(()=>null)
   ]).then(([icsText, yc, sk, bd, districtText])=>{
-    if (!yc) { $("events-card").innerHTML = '<div class="empty-note">Calendar unavailable</div>'; return; }
+    if (!yc) { $("events-body").innerHTML = '<div class="empty-note">Calendar unavailable</div>'; return; }
     const boardUrl = bd && (bd.meeting_url || bd.listing_url);
     const nsDates = noSchoolMap(yc);   // structural no-school dates (Map<iso,label>)
     const items = [];
@@ -637,7 +643,7 @@ function renderEvents(){
     }
     html += `<div class="sub-link"><a class="lnk" href="budget.html">💰 Our school budget, in plain language</a></div>`;
     html += `<div class="sub-link"><a class="lnk" href="board.html">🏪 Board of Education - agendas, how to join, plain-language guides</a></div>`;
-    $("events-card").innerHTML = html;
+    $("events-body").innerHTML = html;
     const moreBtn = $("ev-more");
     if (moreBtn) moreBtn.onclick = () => { EV_LIMIT += 7; renderEvents(); };
 
@@ -923,8 +929,7 @@ const HERO_SCENES = [
   {v:"assets/hero-bg.mp4",      p:"assets/hero-bg.jpg"},
   {v:"assets/hero-aerial.mp4",  p:"assets/hero-aerial.jpg"},
   {v:"assets/hero-maypole.mp4", p:"assets/hero-maypole.jpg"},
-  {v:"assets/hero-santa.mp4",   p:"assets/hero-santa.jpg"},
-  {v:"assets/hero-pajama.mp4",  p:"assets/hero-pajama.jpg", from:"2026-12-17", until:"2026-12-19"}  // Pajama Day, Dec 18
+  {v:"assets/hero-santa.mp4",   p:"assets/hero-santa.jpg"}
 ];
 (function(){
   const now = new Date();
@@ -941,6 +946,23 @@ const HERO_SCENES = [
   hb.load();
   hb.play().catch(() => {});
   hb.addEventListener("loadedmetadata", () => { hb.playbackRate = 0.5; });  // slow loop: ~12s instead of 6
+})();
+
+// ---------------- Pajama Day card backdrop (Dec 17-18 only) ----------------
+(function(){
+  const now = new Date();
+  if (now < new Date("2026-12-17") || now >= new Date("2026-12-19")) return;   // active through end of Dec 18
+  const card = document.getElementById("events-card");
+  if (!card || !card.querySelector(".card-body")) return;
+  const vid = document.createElement("video");
+  vid.className = "card-bg";
+  vid.autoplay = true; vid.muted = true; vid.loop = true;
+  vid.setAttribute("playsinline", ""); vid.setAttribute("aria-hidden", "true");
+  vid.poster = "assets/hero-pajama.jpg";
+  vid.innerHTML = '<source src="assets/hero-pajama.mp4" type="video/mp4">';
+  card.prepend(vid);
+  card.classList.add("has-bg");
+  vid.addEventListener("loadedmetadata", () => { vid.playbackRate = 0.5; });
 })();
 
 renderWeather();

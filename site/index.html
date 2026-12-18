@@ -918,14 +918,20 @@ $("submit-form").addEventListener("submit", async e => {
 function renderAll(){
   hero();
   // ---------------- Hero background scene rotation (Grok art) ----------------
+// Scenes with from/until are SEASONAL: while any is active it takes over exclusively.
 const HERO_SCENES = [
   {v:"assets/hero-bg.mp4",      p:"assets/hero-bg.jpg"},
   {v:"assets/hero-aerial.mp4",  p:"assets/hero-aerial.jpg"},
   {v:"assets/hero-maypole.mp4", p:"assets/hero-maypole.jpg"},
-  {v:"assets/hero-santa.mp4",   p:"assets/hero-santa.jpg"}
+  {v:"assets/hero-santa.mp4",   p:"assets/hero-santa.jpg"},
+  {v:"assets/hero-pajama.mp4",  p:"assets/hero-pajama.jpg", from:"2026-12-17", until:"2026-12-19"}  // Pajama Day, Dec 18
 ];
 (function(){
-  const s = HERO_SCENES[Math.floor(Math.random() * HERO_SCENES.length)];
+  const now = new Date();
+  const inWindow = s => (!s.from || now >= new Date(s.from)) && (!s.until || now < new Date(s.until));
+  const seasonal = HERO_SCENES.filter(s => (s.from || s.until) && inWindow(s));
+  const pool = seasonal.length ? seasonal : HERO_SCENES.filter(s => !s.from && !s.until);
+  const s = pool[Math.floor(Math.random() * pool.length)];
   const hb = document.querySelector(".hero-bg");
   const hero = document.getElementById("hero");
   if (!hb || !hero) return;

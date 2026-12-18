@@ -22,14 +22,6 @@ RRULE:FREQ=YEARLY;BYMONTH=11;BYDAY=1SU
 END:STANDARD
 END:VTIMEZONE
 BEGIN:VEVENT
-UID:board-manual-20261217-am@harmony-today
-DTSTART;TZID=America/Los_Angeles:20261217T080000
-DTEND;TZID=America/Los_Angeles:20261217T163000
-SUMMARY:Giving Tree: gift pickup (also Dec 18)
-DESCRIPTION:Gifts available for pickup by requesting families, December 17 and 18.
-LOCATION:School office
-END:VEVENT
-BEGIN:VEVENT
 UID:586b2464d234a7b
 DTSTART;TZID=America/Los_Angeles:20261218T131500
 DTEND;TZID=America/Los_Angeles:20261218T131500

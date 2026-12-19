@@ -651,6 +651,23 @@ function renderEvents(){
       seen.add(key); return true;
     }).sort((a,b)=>a.date-b.date);
 
+    // break rows: recompute the through-date over trailing no-school days and
+    // weekend hops (e.g. Winter Break through Jan 1 + in-service Mon Jan 4 reads
+    // "through Jan 4", so families see the real return week)
+    for (const it of deduped) {
+      const m = (it.title||"").match(/^(.*Break)\s*\(through\s+([^)]*)\)\s*$/i);
+      if (!m) continue;
+      const start = new Date(it.date); start.setHours(12,0,0,0);
+      let end = new Date(start);
+      for (;;) {
+        const next = new Date(end); next.setDate(next.getDate()+1);
+        if (nsDates.has(isoOf(next)) || next.getDay() % 6 === 0) { end = next; continue; }
+        break;
+      }
+      while (end.getDay() % 6 === 0) end.setDate(end.getDate()-1);   // trim a trailing weekend
+      if (end > start) it.title = `${m[1]} (through ${end.toLocaleDateString("en-US",{month:"short",day:"numeric"})})`;
+    }
+
     const todayItems = deduped.filter(i=>i.date.toDateString()===new Date().toDateString());
     const futureAll = deduped.filter(i=>i.date>new Date());
     const week = futureAll.slice(0, EV_LIMIT);

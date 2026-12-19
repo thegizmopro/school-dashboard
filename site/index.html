@@ -373,6 +373,40 @@ function hero(){
 // of 24h (DST-safe) and never rounds a half-day up into an off-by-one
 function countdown(yearCal){
   const noon = new Date(); noon.setHours(12,0,0,0);
+  const ns = noSchoolMap(yearCal);
+  // in a no-school streak (break, or a holiday weekend-extended)?
+  // the useful fact for families is when school is actually back.
+  // only when TODAY itself is out of school (ns day or weekend) - never on
+  // the first school day back. holiday entries overwrite break labels on
+  // individual days, so the streak is matched by walking it, not by today's label.
+  if (ns.has(isoOf(noon)) || noon.getDay() % 6 === 0) {
+  let d0 = new Date(noon), foundBreak = null, foundNs = null;
+  for (;;) {
+    const lbl = ns.get(isoOf(d0));
+    if (lbl) { foundNs = lbl; if (/break/i.test(lbl)) { foundBreak = lbl; break; } }
+    const prev = new Date(d0); prev.setDate(prev.getDate()-1);
+    if (!(ns.has(isoOf(prev)) || prev.getDay() % 6 === 0)) break;
+    d0 = prev;
+  }
+  if (foundBreak || foundNs) {
+    let end = new Date(noon);
+    for (;;) {
+      const next = new Date(end); next.setDate(next.getDate()+1);
+      if (ns.has(isoOf(next)) || next.getDay() % 6 === 0) { end = next; continue; }
+      break;
+    }
+    const back = new Date(end); back.setDate(back.getDate()+1);
+    const backStr = back.toLocaleDateString("en-US", {weekday:"short", month:"short", day:"numeric"});
+    if (foundBreak) {
+      const through = end.toLocaleDateString("en-US", {month:"short", day:"numeric"});
+      const label = foundBreak.replace(/[\u2014-]? ?No School.*/i, "").replace(/\s*\((through[^)]*)\)\s*$/i, "").trim();
+      const icon = /winter/i.test(label) ? "\u2744\uFE0F" : /spring/i.test(label) ? "\uD83C\uDF37" : "\uD83C\uDF3A";
+      $("countdown").textContent = `${icon} ${label} (through ${through}) \u00B7 back to school ${backStr}`;
+    } else {
+      const label = foundNs.replace(/[\u2014-]? ?No School.*/i, "").trim();
+      $("countdown").textContent = `${label} \u00B7 back to school ${backStr}`;
+    }
+  } else {
   let best = null;
   for (const d of (yearCal.keyDates||[])) {
     if (["break","holiday","no_school"].includes(d.kind) && fmt(d.date) >= noon) { best = d; break; }
@@ -382,20 +416,22 @@ function countdown(yearCal){
   if (target) {
     // families feel a break start at the last bell: count to the first day off,
     // walking back over any weekend / no-school days right before it
-    const ns = noSchoolMap(yearCal), start = fmt(target.date);
+    const start = fmt(target.date);
     for (;;) {
       const prev = new Date(start); prev.setDate(prev.getDate()-1);
       if (prev.getDay() % 6 && !ns.has(isoOf(prev))) break;
       start.setDate(start.getDate()-1);
     }
     const days = Math.max(0, Math.round((start - noon) / 86400000));
-    const icon = target.kind === "break" ? "🌴" : target.kind === "holiday" ? "🎉" : "📚";
-    const label = target.label.replace(/ — No School.*/,"");
-    $("countdown").textContent = days === 0 ? `${icon} ${label} — today!` : `${icon} ${label}: ${days} day${days===1?"":"s"}`;
+    const icon = target.kind === "break" ? "\uD83C\uD34C" : target.kind === "holiday" ? "\uD83C\uDF89" : "\uD83D\uDCDA";
+    const label = target.label.replace(/ \u2014 No School.*/,"");
+    $("countdown").textContent = days === 0 ? `${icon} ${label} \u2014 today!` : `${icon} ${label}: ${days} day${days===1?"":"s"}`;
   }
   if (lastDay) {
     const days = Math.round((fmt(lastDay.date) - noon) / 86400000);
-    $("summer-chip").textContent = `☀️ ${days} day${days===1?"":"s"} until summer`;
+    $("summer-chip").textContent = `\u2600\uFE0F ${days} day${days===1?"":"s"} until summer`;
+  }
+  }
   }
 }
 

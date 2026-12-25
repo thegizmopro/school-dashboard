@@ -1,5 +1,5 @@
 {
- "fetched": "2026-12-24T18:03:08",
+ "fetched": "2026-12-25T00:03:10",
  "days": {
   "2027-01-05": {
    "lunch": [
@@ -963,6 +963,35 @@
     {
      "cat": "Main Entree",
      "item": "Whole wheat pancakes, housemade"
+    },
+    {
+     "cat": "Main Entree",
+     "item": "Cinnamon Toast Crunch, reduced sugar"
+    },
+    {
+     "cat": "Main Entree",
+     "item": "Oatmeal bar and string cheese"
+    },
+    {
+     "cat": "Fruit",
+     "item": "Apple"
+    },
+    {
+     "cat": "Fruit",
+     "item": "Orange, sliced, 1/2 cup serving"
+    },
+    {
+     "cat": "Milk",
+     "item": "Milk, 1% HPT, Crystal"
+    }
+   ]
+  },
+  "2027-02-08": {
+   "lunch": null,
+   "breakfast": [
+    {
+     "cat": "Main Entree",
+     "item": "Bagel, WG, Dos Pisano"
     },
     {
      "cat": "Main Entree",
